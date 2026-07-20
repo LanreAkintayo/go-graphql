@@ -5,4 +5,10 @@ package graph
 // It serves as dependency injection for your app, add any dependencies you require
 // here.
 
-type Resolver struct{}
+import (
+	"github.com/LanreAkintayo/graphql-first/models"
+)
+
+type Resolver struct {
+	TodoStore *models.TodoStore
+}
