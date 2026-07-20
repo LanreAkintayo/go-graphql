@@ -2,6 +2,8 @@
 
 package model
 
+import "time"
+
 type Mutation struct {
 }
 
@@ -16,7 +18,7 @@ type Todo struct {
 	ID        string `json:"id"`
 	Text      string `json:"text"`
 	Done      bool   `json:"done"`
-	CreatedAt string `json:"createdAt"`
+	CreatedAt time.Time `json:"createdAt"`
 }
 
 type UpdateTodo struct {
