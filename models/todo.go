@@ -7,10 +7,10 @@ import (
 )
 
 type Todo struct {
-	ID        string    `json: "id"`
-	Text      string    `json: "text"`
-	Done      bool      `json: "done"`
-	CreatedAt time.Time `json:"createdAt"`
+	ID        string `json: "id"`
+	Text      string `json: "text"`
+	Done      bool   `json: "done"`
+	CreatedAt string `json:"createdAt"`
 }
 
 type TodoStore struct {
@@ -72,7 +72,7 @@ func (s *TodoStore) Create(text string) *Todo {
 		ID:        fmt.Sprintf("%d", id),
 		Text:      text,
 		Done:      false,
-		CreatedAt: time.Now(),
+		CreatedAt: time.Now().Format(time.RFC3339),
 	}
 
 	s.todos[todo.ID] = todo
